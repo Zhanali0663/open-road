@@ -1,0 +1,10 @@
+node_modules
+dist
+# built programs go to GitHub Releases
+*.apk
+*.exe
+# source models and recordings
+downloads
+/*.glb
+*.mp4
+.claude

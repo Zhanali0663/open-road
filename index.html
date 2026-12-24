@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Open Road</title>
+<link rel="stylesheet" href="./src/style.css">
+<link rel="stylesheet" href="./src/motion.css">
+<link rel="stylesheet" href="./src/forza.css">
+</head>
+<body>
+<div id="loading"><h1>OPEN ROAD</h1><p id="status">Загрузка…</p></div>
+<script>
+  // written the old way on purpose: it has to run on any phone, and say why the game did not
+  (function () {
+    var version = (navigator.userAgent.match(/Chrome\/(\d+)/) || [])[1] || '?';
+    function show(text) {
+      var at = document.getElementById('status');
+      if (at) at.textContent = 'Не запустилось (WebView ' + version + '): ' + text + '. Обновите «Android System WebView» и Chrome в Play Маркете.';
+    }
+    window.addEventListener('error', function (e) {
+      var file = e.target && (e.target.src || e.target.href);
+      if (e.message) show(e.message);
+      else if (file) { show('не загрузился файл ' + file); console.error('Не загрузился файл ' + file); }
+    }, true);
+    window.addEventListener('unhandledrejection', function (e) { show(String(e.reason && e.reason.message || e.reason)); });
+  })();
+</script>
+<div id="menu" hidden>
+  <h1>OPEN ROAD</h1>
+  <div id="modes">
+    <button id="play">Одиночная игра</button>
+    <button id="multi">Мультиплеер</button>
+  </div>
+  <div id="rooms" hidden>
+    <button id="room-create">Создать комнату</button>
+    <span>или</span>
+    <input id="room-code" maxlength="5" placeholder="КОД" autocomplete="off" autocapitalize="characters">
+    <button id="room-join">Войти</button>
+    <p id="room-status"></p>
+    <p id="room-address"></p>
+  </div>
+  <div id="levels"></div>
+  <p class="credit">Машины: «Generic passenger car pack» © Comrade1280 (Sketchfab), CC BY 4.0, с изменениями</p>
+</div>
+<div id="hud" hidden>
+  <button id="btn-pause" title="Меню (Esc)">☰</button>
+  <div id="top">
+    <div id="room-badge" hidden></div>
+    <div id="rally" hidden></div>
+    <div id="zone" hidden></div>
+    <div id="toast" hidden></div>
+    <button id="prompt" hidden></button>
+    <button id="retry" hidden>Начать заново ⟲</button>
+  </div>
+  <div id="countdown" hidden></div>
+  <div id="screen" hidden><header><b id="screen-title"></b><button id="screen-close">Закрыть (Esc)</button></header><div id="screen-body"></div></div>
+  <div id="pause" hidden>
+    <div class="card">
+      <h2>Пауза</h2>
+      <p class="keys" id="room-invite" hidden></p>
+      <button id="btn-resume" class="primary">Продолжить</button>
+      <button id="btn-leave" hidden>Выйти из гонки</button>
+      <button id="btn-royale">Вышибала (королевская битва)</button>
+      <button id="btn-map">Карта гонок</button>
+      <button id="btn-garage">Магазин и гараж</button>
+      <button id="btn-fest">Фестиваль: задания и призы</button>
+      <button id="btn-reset">Вернуться на дорогу</button>
+      <button id="btn-settings">Настройки: камера, звук, графика, физика</button>
+      <button id="btn-menu">Главное меню</button>
+      <input id="cheat" placeholder="Ввести код" maxlength="16" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="card" id="settings" hidden>
+      <header><button id="btn-back">← Назад</button><h2>Настройки</h2></header>
+      <button id="btn-quality">Графика</button>
+      <label id="sharp">Разрешение игры: <b></b><input type="range" min="30" max="100" step="5"></label>
+      <button id="btn-sound">Звук: вкл</button>
+      <button id="btn-weather">Погода: ясно</button>
+      <button id="btn-radio">Радио</button>
+      <button id="btn-full">Во весь экран</button>
+      <button id="btn-wipe">Сбросить прогресс</button>
+      <p class="keys">W газ · S тормоз · A D руль · Пробел ручник<br>M карта · G гараж · F фестиваль · C камера · R на дорогу<br>E гудок и вызов на дуэль · F / X пересесть или остаться (вышибала) · Z перемотка (Enter — продолжить) · H гудок · N радио · Esc меню</p>
+      <p class="keys"><span id="fps"></span></p>
+    </div>
+  </div>
+  <div id="skill" hidden></div>
+  <div id="dash">
+    <canvas id="map" width="240" height="240"></canvas>
+    <div id="gauge">
+      <i id="gear">1</i>
+      <div><b id="speed">0</b><small>км/ч</small></div>
+      <div id="bar"><div id="rpm"></div></div>
+    </div>
+  </div>
+  <div id="touch">
+    <div class="group left"><div data-touch="left">◀</div><div data-touch="right">▶</div><div id="stick"><i></i></div></div>
+    <div class="group right">
+      <div data-touch="rewind">⟲</div><div data-touch="hand">РУЧНИК</div><div data-touch="brake">ТОРМОЗ</div><div data-touch="gas">ГАЗ</div>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.ts"></script>
+<script>
+  document.getElementById('btn-full').onclick = async () => {
+    await document.documentElement.requestFullscreen?.();
+    screen.orientation?.lock?.('landscape').catch(() => {});
+  };
+</script>
+</body>
+</html>

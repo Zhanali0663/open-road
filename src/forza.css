@@ -1,0 +1,92 @@
+/* The look of events, the map and the windows: slanted plates, heavy italic names, a colour per event. */
+#screen { background: radial-gradient(120% 90% at 80% 0%, #3a1248 0%, #15101f 45%, #08090f 100%); }
+#screen header b { font: italic 900 24px system-ui; text-transform: uppercase; padding: 4px 18px; background: linear-gradient(90deg, #ff2d6f, #ff2d6f00); border-left: 6px solid #fff; }
+#screen header button, #screen .race button { border: 0; border-radius: 3px; background: #fff; color: #111; font: italic 900 13px system-ui; text-transform: uppercase; }
+#screen header button:hover, #screen .race button:hover { background: #ff2d6f; color: #fff; }
+
+#bigmap { border-radius: 6px; border: 3px solid #ffffff26; box-shadow: 0 14px 44px #000a; }
+#list h3 { display: flex; align-items: center; gap: 8px; margin: 16px 0 8px; padding-bottom: 5px; font: italic 900 15px system-ui; text-transform: uppercase; border-bottom: 2px solid #ffffff2e; }
+
+#screen .race { grid-template-columns: 54px minmax(0, 1fr) auto; gap: 1px 10px; padding: 0 8px 0 0; margin-bottom: 8px; border-radius: 4px; overflow: hidden; background: linear-gradient(100deg, #ffffff1c, #ffffff0a); }
+#screen .race .tile { grid-column: 1; grid-row: 1 / span 2; align-self: stretch; display: flex; align-items: center; justify-content: center; min-height: 62px; background: var(--c, #ff2d6f); clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%); }
+#screen .race .tile img { width: 38px; height: 38px; margin-right: 8px; filter: drop-shadow(0 2px 3px #0008); }
+#screen .race b { grid-column: 2; align-self: end; padding-top: 7px; font: italic 900 16px system-ui; text-transform: uppercase; }
+#screen .race small { grid-column: 2; align-self: start; display: flex; flex-wrap: wrap; gap: 4px; padding-bottom: 7px; opacity: 1; font-size: 11px; }
+#screen .race button { grid-column: 3; grid-row: 1 / span 2; padding: 7px 11px; }
+#screen .race button + button { grid-column: 4; }
+#screen .race.passed { background: linear-gradient(100deg, #2ee57a38, #2ee57a0d) !important; }
+
+.chip { padding: 1px 7px; border-radius: 2px; background: #ffffff1f; font-style: normal; font-weight: 700; white-space: nowrap; }
+.chip.money { background: #ffd23f; color: #17120a; }
+.chip.stars { color: #ffd23f; letter-spacing: 1px; }
+
+/* the plate shown at a start */
+#prompt { min-width: min(440px, 92vw); max-width: 92vw; padding: 0; border: 0; overflow: hidden; border-radius: 4px; background: #0d0a15ee; box-shadow: 0 10px 34px #0009; text-align: left; }
+#prompt .ev { display: flex; align-items: center; gap: 14px; padding: 10px 18px 10px 0; background: linear-gradient(100deg, var(--c), #0000 85%); border-bottom: 3px solid var(--c); }
+#prompt .ev img { width: 52px; height: 52px; margin-left: 14px; filter: drop-shadow(0 3px 4px #0009); }
+#prompt .ev span { display: block; }
+#prompt .ev small { display: block; font: 800 11px system-ui; letter-spacing: 1.5px; text-transform: uppercase; opacity: .85; }
+#prompt .ev b { display: block; font: italic 900 24px/1.15 system-ui; text-transform: uppercase; text-shadow: 0 2px 8px #000a; }
+#prompt .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; padding: 8px 14px 0; font-size: 12px; }
+#prompt p { margin: 0; padding: 6px 16px 0; text-align: center; font-size: 12px; opacity: .8; white-space: normal; }
+#prompt .go { padding: 8px 16px 10px; text-align: center; font-weight: 800; }
+
+#rally { align-items: center; padding: 0 18px 0 0; gap: 16px; border-bottom: 0; border-radius: 3px; background: #0d0a15d9; box-shadow: inset 0 -3px 0 #ff2d6f; }
+#rally b { padding: 2px 22px 2px 16px; background: #ff2d6f; clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%); text-shadow: 0 2px 4px #0008; }
+#toast, #zone { border-left: 0; border-radius: 3px; background: linear-gradient(90deg, #ff2d6fee, #0d0a15e6 22%); padding-left: 22px; font-style: italic; text-transform: uppercase; }
+#zone { background: linear-gradient(90deg, #8a2be2ee, #0d0a15e6 22%); color: #fff; }
+
+#pause .card h2 { font: italic 900 30px system-ui; text-transform: uppercase; }
+#pause .card > button { border-radius: 3px; text-align: left; padding-left: 18px; font-weight: 800; font-style: italic; border-left: 5px solid #ff2d6f; }
+#hub h3 { font: italic 900 16px system-ui; text-transform: uppercase; border-bottom: 2px solid #ffffff2e; padding-bottom: 4px; }
+#hub .goal { border-radius: 3px; border-left: 4px solid #ff2d6f; }
+#hub .goal.done { border-left-color: #2ee57a; }
+
+/* the shop: cars in a list on the left, the chosen one on the right */
+#garage { display: grid; grid-template-columns: minmax(210px, 340px) minmax(0, 1fr); gap: 14px; width: 100%; max-width: 1150px; height: calc(100% - 48px); }
+#lot, #show { overflow-y: auto; min-height: 0; }
+#screen .lot { display: flex; align-items: center; gap: 10px; width: 100%; margin-bottom: 5px; padding: 10px 12px; border: 0; border-left: 5px solid #ffffff30; border-radius: 3px; background: #ffffff12; text-align: left; }
+#screen .lot b { flex: 1; font: italic 900 15px system-ui; text-transform: uppercase; }
+#screen .lot em { font-style: normal; font-size: 12px; color: #ffd23f; white-space: nowrap; }
+#screen .lot.own { border-left-color: #2ee57a; } #screen .lot.own em { color: #2ee57a; }
+#screen .lot.shut { opacity: .5; }
+#screen .lot.on { background: #fff; color: #111; border-left-color: #ff2d6f; opacity: 1; }
+#screen .lot.on em { color: #c4134f; }
+#show h2 { display: flex; align-items: center; gap: 10px; margin: 8px 0; font: italic 900 26px system-ui; text-transform: uppercase; }
+.shot { position: relative; aspect-ratio: 16 / 9; max-height: 55vh; width: 100%; border-radius: 4px; border-bottom: 4px solid #ff2d6f; background: radial-gradient(80% 90% at 50% 40%, #6b5a86 0%, #2a2139 55%, #100c19 100%); }
+.shot img { position: absolute; width: 100%; height: 100%; object-fit: contain; }
+.shot img:not([src]) { display: none; }
+.shot small { position: absolute; top: 46%; width: 100%; text-align: center; opacity: .6; }
+#screen #show .buy { width: 100%; margin-bottom: 10px; padding: 11px; border: 0; border-radius: 3px; background: #ff2d6f; color: #fff; font: italic 900 17px system-ui; text-transform: uppercase; }
+.stat { display: grid; grid-template-columns: 92px 1fr 90px; align-items: center; gap: 10px; margin: 6px 0; font-size: 13px; }
+.stat i { height: 8px; background: #ffffff1c; transform: skewX(-20deg); }
+.stat i.none { background: none; }
+.stat u { display: block; height: 100%; background: linear-gradient(90deg, #8a2be2, #ff2d6f); }
+.stat b { text-align: right; }
+#show #workshop { margin-top: 12px; }
+@media (max-width: 620px) { #garage { grid-template-columns: minmax(150px, 40%) minmax(0, 1fr); gap: 8px; } #screen .lot em { display: none; } }
+#show .build { margin: -4px 0 8px; font-size: 13px; opacity: .75; }
+
+/* the figures of a frame, while racing */
+#meter { position: fixed; left: 12px; bottom: 12px; padding: 6px 10px; border-radius: 3px; background: #000000b0; color: #fff; font: 700 12px/1.5 monospace; white-space: pre; pointer-events: none; }
+#meter[hidden], #meter:empty { display: none; }
+
+/* a phone held sideways: the map gets the room, not the heading */
+@media (pointer: coarse) and (max-height: 520px) { #screen { padding: 6px; gap: 6px; } #screen header b { font-size: 13px; padding: 2px 10px; } #screen header button { font-size: 11px; padding: 5px 9px; } #screen-body { flex-wrap: nowrap; align-content: stretch; } #screen #bigmap { height: 100%; max-width: 56%; align-self: stretch; object-fit: contain; } #screen-body #list { min-width: 0; overflow: auto; } }
+
+/* the plate of an event: small, so the road stays in view, with a button a thumb cannot miss */
+#prompt { min-width: min(340px, 80vw); max-width: min(400px, 92vw); }
+#prompt .ev { gap: 9px; padding: 5px 12px 5px 0; }
+#prompt .ev img { width: 32px; height: 32px; margin-left: 9px; }
+#prompt .ev small { font-size: 9px; letter-spacing: 1px; }
+#prompt .ev b { font-size: 16px; }
+#prompt .chips { padding: 5px 8px 0; font-size: 10px; gap: 4px; }
+#prompt p { display: none; }
+#prompt .go { margin: 7px 8px 8px; padding: 13px 14px; border-radius: 6px; background: #ff2d6f; font: italic 900 17px system-ui; text-transform: uppercase; }
+#prompt .go kbd { font-size: 11px; }
+@media (pointer: coarse) { #prompt .go kbd { display: none; } }
+/* changing cars in «Вышибала» */
+#royale-swap { gap: 8px !important; padding: 5px 10px !important; font-size: 12px !important; max-width: min(400px, 92vw); }
+#royale-swap button { min-width: 120px; padding: 12px 18px !important; border-radius: 6px; font-size: 16px !important; }
+#royale-call { padding: 13px 22px !important; font-size: 16px !important; }
+@media (pointer: coarse) { #royale-swap kbd, #royale-call kbd { display: none; } }

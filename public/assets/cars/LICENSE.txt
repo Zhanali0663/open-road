@@ -1,0 +1,2 @@
+Car models: "Generic passenger car pack" by Comrade1280 (Sketchfab), CC BY 4.0.
+See CREDITS.md in the project root.

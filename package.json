@@ -1,0 +1,26 @@
+{
+  "name": "open-road",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "host": "vite build && node server/host.ts",
+    "test:physics": "node scripts/physics-test.ts",
+    "test:lap": "node scripts/lap-test.ts",
+    "test:wheels": "node scripts/wheel-test.ts"
+  },
+  "dependencies": {
+    "@dgreenheck/ez-tree": "^1.1.0",
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "meshoptimizer": "^1.3.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}
